@@ -1,66 +1,78 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+"use client";
 
-export default function Home() {
-  return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.tsx file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+import "./style.css";
+import { useEffect, useState } from "react";
+import api from "@/api/api";
+import { CharacterT, ResultCharactersT } from "./types/RicardoYMortirio";
+import CharacterChulangano from "./components/CharacterChulangano";
+import Filters from "./components/Filters";
+import Paginador from "./components/Paginador";
+
+const HomePage = () => {
+
+    const [characters, setCharacters] = useState<CharacterT[]>([]);
+    const [page, setPage] = useState(1);
+    const [totalPages, setTotalPages] = useState(1);
+
+    const [status, setStatus] = useState("Alive");
+    const [gender, setGender] = useState("Female");
+
+    const [nameInput, setNameInput] = useState("");
+    const [name, setName] = useState("");
+
+    const cargarPersonajes = () => {
+
+        api.get<ResultCharactersT>(
+            `/character?page=${page}&status=${status}&gender=${gender}&name=${name}`
+        ).then((e) => {
+
+            setCharacters(e.data.results);
+            setTotalPages(e.data.info.pages);
+
+        }).catch(() => {
+
+            setCharacters([]);
+
+        });
+
+    };
+
+    useEffect(() => {
+
+        cargarPersonajes();
+
+    }, [page, status, gender, name]);
+
+    return (
+        <div className="ContainerCharacters">
+
+            <Filters
+                status={status}
+                setStatus={setStatus}
+                gender={gender}
+                setGender={setGender}
+                nameInput={nameInput}
+                setNameInput={setNameInput}
+                setName={setName}
+                setPage={setPage}
             />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+            {characters.length > 0 ? (
+                characters.map((c) => (
+                    <CharacterChulangano key={c.id} character={c} />
+                ))
+            ) : (
+                <h1>No hay resultados</h1>
+            )}
+
+            <Paginador
+                page={page}
+                setPage={setPage}
+                totalPages={totalPages}
+            />
+
         </div>
-      </main>
-    </div>
-  );
-}
+    );
+};
+
+export default HomePage;

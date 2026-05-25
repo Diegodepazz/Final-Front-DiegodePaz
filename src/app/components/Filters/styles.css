@@ -1,0 +1,23 @@
+.ContainerFilters {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+}
+
+.ContainerFilters button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 10px;
+    background-color: rgb(90, 90, 90);
+    color: white;
+}
+
+.ContainerFilters input {
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    background-color: rgb(60, 60, 60);
+    color: white;
+}

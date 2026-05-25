@@ -1,0 +1,27 @@
+.ContainerCharacterDetail {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    flex-wrap: wrap;
+}
+
+.ContainerCharacterDetail img {
+    width: 300px;
+    border-radius: 20px;
+}
+
+.InfoCharacterDetail {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    color: black;
+}
+
+.BackButton {
+    width: fit-content;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 10px;
+}

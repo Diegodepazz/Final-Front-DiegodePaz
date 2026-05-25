@@ -1,0 +1,27 @@
+.ContainerCharacter {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    width: 100%;
+    max-width: 900px;
+    background-color: rgba(0,0,0,0.7);
+    padding: 20px;
+    border-radius: 20px;
+    text-decoration: none;
+    color: white;
+}
+
+.ContainerCharacter img {
+    width: 180px;
+    border-radius: 20px;
+}
+
+.InfoCharacter {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.InfoCharacter h1 {
+    color: aqua;
+}
